@@ -4,110 +4,71 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is James (Hung-Yang) Chang's personal portfolio website - a static single-page application built with vanilla HTML, CSS, and JavaScript. The site is hosted on GitHub Pages and showcases professional experience, publications, projects, skills, and personal interests.
+James (Hung-Yang) Chang's personal portfolio website: a static single page built with vanilla HTML, CSS, and JavaScript, hosted on GitHub Pages. Its content mirrors the LaTeX CV (kept in a separate `CV` repo); when the CV changes, the site should be updated to match.
 
 ## Architecture
 
-### Core Structure
-- **Single-page application**: All content is in `index.html` with client-side section navigation
-- **No build process**: Pure HTML/CSS/JavaScript - edit and refresh
-- **Static hosting**: Deployed via GitHub Pages (main branch)
+- **Single page**: all content is in `index.html`; all JavaScript is inline at the bottom of that file
+- **No build process**: edit and refresh. Do not add build tools or dependencies
+- **Static hosting**: GitHub Pages deploys the `main` branch automatically (live within 1-2 minutes)
 
 ### Key Files
-- `index.html` - Complete application including embedded JavaScript (365 lines of inline script)
-- `style.css` - All styling with CSS variables for theming
-- `.nojekyll` - Disables Jekyll processing on GitHub Pages
-- `attachment/` - Contains CV PDF and profile photo
-- `picture/` - Contains university logos and pet photos
+- `index.html` - content plus inline script
+- `style.css` - all styling, themed through CSS variables
+- `.nojekyll` - disables Jekyll processing on GitHub Pages
+- `attachment/` - CV PDF and the original profile photo
+- `picture/` - web-sized profile photo (`profile.jpg`), favicon, university logos (`*-256.png`), pet photos
 
-### Features Implementation
+### Page structure
+Sticky top bar (section nav, language toggle, theme toggle, version history) → hero → stats strip → sections: `about-education`, `experience`, `skills`, `publications`, `app-gallery` (personal + academic projects), `awards`, `hobbies`.
 
-**Bilingual Support (EN/ZH)**
-- All content uses `data-en` and `data-zh` attributes
-- Language switching via inline JavaScript (lines 388-425 in index.html)
-- State persisted in localStorage
-- Some links have language-specific URLs via `data-zh-href` attribute
+Each section is `<section id>` containing `.section-header` (number, `h2`, `.minimize-btn`) and `.section-content > .section-inner`.
 
-**Theme System (Light/Dark)**
-- CSS variables defined in `:root` and `body[data-theme="dark"]` (style.css:2-30)
-- Toggle functionality in inline JavaScript (lines 366-385 in index.html)
-- Preference stored in localStorage
+### Features
 
-**Matrix Rain Animation**
-- Canvas-based falling character effect (lines 519-568 in index.html)
-- Background decoration, rendered at z-index: -1
-- Uses random characters from: "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}"
+**Trilingual (EN/ZH/FR)**
+- English is the markup itself; Traditional Chinese goes in a `data-zh` attribute and Canadian French in a `data-fr` attribute on the same element
+- On load the script caches the English `innerHTML` of every `[data-zh], [data-fr]` element into `data-en`, then swaps `innerHTML` on toggle
+- Fallback: an element with no attribute for the chosen language shows the cached English. Dates, GPA labels, stats values and some skill chips have `data-fr` only, because the Chinese version keeps them in English
+- Every element with `data-zh` must also have `data-fr`; where French keeps the English wording (publication titles, app names), repeat the English text in `data-fr`
+- `data-zh` / `data-fr` may contain HTML; use single quotes for attributes inside them, and keep the same tags and links as the English
+- Never nest a `data-zh` / `data-fr` element inside another one (the outer swap would destroy the inner one); put the attribute on the innermost text element
+- Links needing a different URL use `data-zh-href` / `data-fr-href`; a missing one falls back to the English `href`
+- French typography: decimal comma, `&nbsp;` before `%`, `:` and units and as the thousands separator, lowercase month abbreviations
+- To add a language: add its `data-xx` attributes, a `#lang-xx` button in `.language-toggle`, and an entry in the `languages` object in the script
 
-**Section Minimization**
-- Each section has minimize/maximize button (− / +)
-- State persisted in localStorage as JSON array of section IDs
-- Toggle logic in inline JavaScript (lines 439-517 in index.html)
+**Theme (light/dark)**
+- Light tokens in `:root`, dark tokens in `body[data-theme="dark"]`; dark is the default
+- All colours must come from the variables, never hard-coded or inline
 
-## Development Workflow
+**Collapsible sections**
+- `.minimize-btn` toggles the `minimized` class on its section; CSS animates the collapse
+- The experience section is never restored as collapsed on page load
 
-### Local Development
+**Matrix rain**
+- Canvas behind the page; colour, fade and opacity come from `--rain-color`, `--rain-fade`, `--rain-opacity`
+- Paused when the tab is hidden; not started when the visitor prefers reduced motion
+
+**localStorage keys**: `preferredTheme`, `preferredLanguage`, `minimizedSections`
+
+## Development
+
 ```bash
-# Simply open the file in a browser
-open index.html
-
-# Or use a local server (recommended for testing)
-python3 -m http.server 8000
-# Then visit: http://localhost:8000
+python3 -m http.server 8000   # then visit http://localhost:8000
 ```
 
-### Deployment
-- Push changes to `main` branch - GitHub Pages automatically deploys
-- No build step required
-- Changes are live immediately (may take 1-2 minutes)
-
-### Testing
-When making changes, verify:
-1. Both light and dark themes render correctly
-2. Both EN and ZH languages display properly
-3. All interactive features work (language toggle, theme toggle, section minimize)
-4. Matrix rain animation doesn't interfere with content readability
-5. Responsive design works on mobile/tablet/desktop
-6. All internal links (CV, profile photo, pet photos, university logos) resolve correctly
+When making changes, verify: both themes, all three languages (French strings are the longest), section collapse, the nav highlight, and a phone-width layout (~390px).
 
 ## Content Management
 
-### Adding Experience/Publications/Projects
-- Locate the relevant `<section>` in index.html
-- Copy an existing item structure (e.g., `<div class="experience-item">`)
-- Add both `data-en` and `data-zh` attributes for all translatable text
-- Maintain consistent date formatting
+### Updating from a new CV
+1. Copy the new PDF to `attachment/CV_Hung_Yang_Chang_YYYY_MM_DD.pdf` and remove the old one
+2. Update the CV link and its "Updated" label in the hero (the English text, `data-zh` and `data-fr`)
+3. Bring the hero title, stats strip, About summary, Experience, Skills, Publications, Projects and Awards in line with the CV
+4. Add a line to the version history list in the top bar
 
-### Updating CV
-- Replace `attachment/CV_HungYang.pdf`
-- Update the CV link date in the subtitle (line 27 of index.html) in both languages
+### Adding an experience / publication / project
+Copy an existing item in the relevant section and add `data-zh` and `data-fr` to every translatable element.
 
-### Adding Images
-- Place in `picture/` (for content) or `attachment/` (for documents)
-- Reference with relative paths: `picture/filename.ext` or `attachment/filename.ext`
-- Optimize images before adding (this site has no build optimization)
-
-## Important Conventions
-
-### HTML Structure
-- All user-facing text must have `data-en` and `data-zh` attributes
-- Links that need language-specific URLs use `data-zh-href` for Chinese variant
-- Section IDs must match the `data-section` attribute on minimize buttons
-- Maintain semantic HTML structure (proper heading hierarchy)
-
-### CSS
-- Use CSS variables for all colors and theme-dependent values
-- Define light mode in `:root`, dark mode in `body[data-theme="dark"]`
-- All theme-dependent styles must use `var(--variable-name)`
-
-### JavaScript
-- All JavaScript is inline in index.html (no external .js files)
-- localStorage keys: `preferredTheme`, `preferredLanguage`, `minimizedSections`
-- The matrix rain canvas resizes on window resize events
-
-## Common Gotchas
-
-1. **Don't add build tools** - This is intentionally a zero-dependency static site
-2. **Cache busting** - GitHub Pages caches aggressively; use Ctrl+Shift+R to hard refresh
-3. **innerHTML vs textContent** - Language switcher uses innerHTML for content with HTML tags (check for `<` or `>` in data attributes)
-4. **Section state persistence** - The experience section is explicitly excluded from auto-minimization on page load (line 511 in index.html)
-5. **Matrix animation performance** - Running at 25ms interval (40fps); adjust if performance issues arise
+### Images
+Resize before adding (the site has no build step): e.g. `sips -Z 900 in.jpeg --out picture/out.jpg`.
