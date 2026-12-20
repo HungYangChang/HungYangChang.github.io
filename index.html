@@ -147,6 +147,7 @@
                         <div class="xp-body">
                             <div class="xp-head"><div class="university-logo award-logo"><img src="picture/cerence.svg" alt="" loading="lazy"></div><div class="xp-title"><h3><a href="https://www.cerence.com/" target="_blank" rel="noopener">Cerence AI</a> <span class="xp-team">Cloud Platform Innovations</span></h3>
                             <p class="xp-role" data-zh="資深 AI 軟體開發工程師、媒體領域負責人" data-fr="Développeur logiciel sénior en IA, responsable du domaine Média">Senior AI Software Developer, Media Domain Owner</p></div></div>
+                            <p class="xp-summary" data-zh="一手負責量產車用 LLM 語音助理的媒體領域：從 GPU 微調、模型評估，到每月處理 <strong>100 萬以上</strong>指令的協調服務。" data-fr="Responsable de bout en bout du domaine Média d’un assistant LLM automobile en production&nbsp;: ajustement fin sur GPU, évaluation de modèles et service d’orchestration traitant <strong>plus d’un&nbsp;million</strong> de commandes par mois.">Owns the media domain of a production in-car LLM assistant end to end: GPU fine-tuning, model evaluation and the orchestration service handling <strong>1 million+</strong> commands a month.</p>
                             <ul>
                                 <li data-zh="架構並上線<a href='https://www.cerence.com/platforms/cerence-xui' target='_blank' rel='noopener'>量產車用語音助理</a>的 LLM 函式呼叫協調服務，於各大車廠平台每月處理 <strong>100 萬以上</strong>媒體指令。" data-fr="Conception et mise en production de l’orchestration d’appels de fonctions par LLM pour des <a href='https://www.cerence.com/platforms/cerence-xui' target='_blank' rel='noopener'>assistants automobiles en production</a>, traitant <strong>plus d’un&nbsp;million</strong> de commandes multimédias par mois sur les plateformes de grands constructeurs automobiles.">Architected and shipped LLM function-calling orchestration for <a href="https://www.cerence.com/platforms/cerence-xui" target="_blank" rel="noopener">production automotive assistants</a>, serving <strong>1 million+</strong> monthly media commands across major OEM platforms.</li>
                                 <li data-zh="共同主導 Cerence AgentLink——以 Google <a href='https://github.com/a2aproject/a2a' target='_blank' rel='noopener'>A2A 協定</a>為基礎的非同步 gRPC 多代理微服務平台，維持 <strong>99.9%</strong> 的正式環境服務可用率。" data-fr="Codirection de Cerence AgentLink, une plateforme de microservices multi-agents asynchrone basée sur gRPC et bâtie sur le <a href='https://github.com/a2aproject/a2a' target='_blank' rel='noopener'>protocole A2A</a> de Google, avec une disponibilité en production maintenue à <strong>99,9&nbsp;%</strong>.">Co-led Cerence AgentLink, an asynchronous gRPC-based multi-agent microservices platform built on Google's <a href="https://github.com/a2aproject/a2a" target="_blank" rel="noopener">A2A protocol</a>, sustaining <strong>99.9%</strong> production service uptime.</li>
@@ -188,7 +189,9 @@
                         </div>
                     </article>
 
-                    <article class="experience-item">
+                    <p class="xp-divider" data-zh="早期研究經歷" data-fr="Recherche antérieure">Earlier research</p>
+
+                    <article class="experience-item early">
                         <div class="xp-meta">
                             <span class="date" data-zh="2018.10 – 2019.04" data-fr="oct. 2018 – avr. 2019">Oct. 2018 – Apr. 2019</span>
                             <span class="xp-loc" data-zh="美國加州聖荷西" data-fr="San Jose, Californie, États-Unis">San Jose, CA, USA</span>
@@ -202,7 +205,7 @@
                         </div>
                     </article>
 
-                    <article class="experience-item">
+                    <article class="experience-item early">
                         <div class="xp-meta">
                             <span class="date" data-zh="2017.10 – 2018.10" data-fr="oct. 2017 – oct. 2018">Oct. 2017 – Oct. 2018</span>
                             <span class="xp-loc" data-zh="台灣新竹" data-fr="Hsinchu, Taïwan">Hsinchu, Taiwan</span>
@@ -216,7 +219,7 @@
                         </div>
                     </article>
 
-                    <article class="experience-item">
+                    <article class="experience-item early">
                         <div class="xp-meta">
                             <span class="date" data-zh="2017.02 – 2018.02" data-fr="févr. 2017 – févr. 2018">Feb. 2017 – Feb. 2018</span>
                             <span class="xp-loc" data-zh="台灣新竹" data-fr="Hsinchu, Taïwan">Hsinchu, Taiwan</span>
@@ -364,10 +367,11 @@
             <section id="app-gallery">
                 <div class="section-header">
                     <span class="sec-num">06</span>
-                    <h2 data-zh="個人專案" data-fr="Projets personnels">Personal Projects</h2>
+                    <h2 data-zh="專案" data-fr="Projets">Projects</h2>
                     <button class="minimize-btn" data-section="app-gallery" type="button" aria-label="Collapse section" aria-expanded="true">−</button>
                 </div>
                 <div class="section-content"><div class="section-inner">
+                    <h3 class="sub-heading first" data-zh="個人應用程式" data-fr="Applications personnelles">Personal Apps</h3>
                     <p class="section-note"><span data-zh="出於個人興趣打造的 side project。" data-fr="Projets parallèles réalisés par intérêt personnel.">Side projects built out of personal interest.</span> <a href="https://james-portfolio-psi.vercel.app/" target="_blank" rel="noopener" data-zh="完整作品集 ↗" data-fr="Portfolio complet ↗">Full portfolio ↗</a></p>
 
                     <div class="app-gallery-grid">
@@ -642,8 +646,8 @@
             const verbs = { en: ['Collapse', 'Expand'], zh: ['收合', '展開'], fr: ['Réduire', 'Développer'] }[currentLanguage] || ['Collapse', 'Expand'];
             button.setAttribute('aria-label', (minimized ? verbs[1] : verbs[0]) + ': ' + name);
             if (!persist) return;
-            const stored = readMinimized().filter(id => id !== section.id);
-            if (minimized) stored.push(section.id);
+            // Save what is collapsed on screen, so the default-collapsed Personal section stays in sync
+            const stored = Array.from(document.querySelectorAll('section.minimized'), s => s.id);
             try { localStorage.setItem('minimizedSections', JSON.stringify(stored)); } catch (e) {}
         }
 
@@ -651,6 +655,15 @@
             button.addEventListener('click', () => {
                 const section = button.closest('section');
                 setSectionMinimized(section, !section.classList.contains('minimized'), true);
+            });
+        });
+
+        // A collapsed section also opens from a click anywhere on its header
+        document.querySelectorAll('section .section-header').forEach(header => {
+            header.addEventListener('click', e => {
+                const section = header.closest('section');
+                if (e.target.closest('.minimize-btn') || !section.classList.contains('minimized')) return;
+                setSectionMinimized(section, false, true);
             });
         });
 
@@ -662,7 +675,10 @@
             });
         });
 
-        readMinimized().forEach(id => {
+        // First visit (nothing saved yet): start with the Personal section collapsed
+        let hasSavedSections = false;
+        try { hasSavedSections = localStorage.getItem('minimizedSections') !== null; } catch (e) {}
+        (hasSavedSections ? readMinimized() : ['hobbies']).forEach(id => {
             if (id === 'experience') return; // Experience always starts open
             const section = document.getElementById(id);
             if (section && section.querySelector('.minimize-btn')) setSectionMinimized(section, true, false);

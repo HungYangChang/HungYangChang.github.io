@@ -586,7 +586,9 @@ section {
     gap: 14px;
 }
 
+/* Section numbers stay in the markup but are hidden: they competed with the headings */
 .sec-num {
+    display: none;
     font-family: var(--font-mono);
     font-size: 0.8rem;
     color: var(--link-color);
@@ -595,8 +597,9 @@ section {
 
 .section-header h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+    font-size: clamp(1.45rem, 2.8vw, 1.85rem);
     font-weight: 700;
+    line-height: 1.2;
     letter-spacing: -0.02em;
     color: var(--header-color);
 }
@@ -648,6 +651,10 @@ section {
 
 section.minimized {
     padding-bottom: 36px;
+}
+
+section.minimized .section-header {
+    cursor: pointer;
 }
 
 section.minimized .section-content {
@@ -889,9 +896,27 @@ section.minimized .section-inner {
     margin-top: 0;
 }
 
-.xp-body ul {
+/* One-line summary of the current role, read before the bullets */
+.xp-summary {
     grid-column: 1 / -1;
     grid-row: 2;
+    margin: 14px 0 0 64px;
+    max-width: 70ch;
+    padding: 2px 0 2px 14px;
+    border-left: 2px solid var(--link-color);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--header-color);
+}
+
+.xp-summary strong {
+    font-weight: 700;
+}
+
+.xp-body ul {
+    grid-column: 1 / -1;
+    grid-row: 3;
     margin-left: 64px;
     margin-top: 12px;
     display: grid;
@@ -919,6 +944,75 @@ section.minimized .section-inner {
     font-weight: 600;
     color: var(--header-color);
     white-space: normal;
+}
+
+/* Earlier research roles: grouped under a label and set smaller so the current role dominates */
+.xp-divider {
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--subtitle-color);
+}
+
+.experience-item.early {
+    padding: 16px 0;
+    border-top: none;
+}
+
+.experience-item.early:last-child {
+    padding-bottom: 0;
+}
+
+.xp-divider + .experience-item.early {
+    padding-top: 14px;
+}
+
+.experience-item.early .xp-head {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+}
+
+.experience-item.early .award-logo {
+    width: 36px;
+    height: 36px;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.experience-item.early .xp-body h3 {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.experience-item.early .xp-team {
+    font-size: 0.875rem;
+}
+
+.experience-item.early .xp-role {
+    margin-top: 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.experience-item.early .xp-meta {
+    padding-top: 2px;
+}
+
+.experience-item.early .xp-body ul {
+    margin: 6px 0 0 50px;
+    gap: 4px;
+}
+
+.experience-item.early .xp-body li {
+    font-size: 0.9375rem;
+    line-height: 1.55;
 }
 
 .ref,
@@ -1142,10 +1236,22 @@ section.minimized .section-inner {
 }
 
 .app-button {
-    margin-top: 10px;
+    align-self: flex-start;
+    margin-top: 12px;
+    padding: 4px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
     color: var(--link-color);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.app-item:hover .app-button {
+    background: var(--link-color);
+    border-color: var(--link-color);
+    color: var(--on-accent);
 }
 
 .project-item {
@@ -1384,25 +1490,40 @@ footer {
         grid-template-columns: 1fr;
     }
 
+    /* Company and role first, then dates and place under the title */
+    .xp-head {
+        grid-row: 1;
+    }
+
     .xp-meta {
         grid-column: 1;
-        grid-row: 1;
+        grid-row: 2;
         flex-direction: row;
         flex-wrap: wrap;
         align-items: baseline;
-        gap: 4px 16px;
+        gap: 2px 14px;
         padding-top: 0;
-        margin-bottom: 10px;
+        margin: 6px 0 0 64px;
         text-align: left;
     }
 
-    .xp-head {
-        grid-row: 2;
+    .xp-summary {
+        grid-row: 3;
+        margin-left: 0;
     }
 
     .xp-body ul {
         grid-column: 1;
-        grid-row: 3;
+        grid-row: 4;
+    }
+
+    .experience-item.early .xp-meta {
+        margin-left: 50px;
+        padding-top: 0;
+    }
+
+    .experience-item.early .xp-body ul {
+        margin-left: 0;
     }
 }
 
@@ -1527,6 +1648,58 @@ footer {
 
     .xp-head {
         gap: 12px;
+    }
+
+    .xp-meta {
+        margin-left: 60px;
+    }
+
+    .experience-item.early .xp-meta {
+        margin-left: 48px;
+    }
+
+    .experience-item.early .xp-head {
+        gap: 12px;
+    }
+
+    .xp-summary {
+        font-size: 1rem;
+    }
+
+    /* Publications: year above the entry so the title gets the full width */
+    .publication-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .pub-year {
+        line-height: 1.4;
+    }
+
+    /* App cards: icon beside the text, so four apps fit in less scrolling */
+    .app-item {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr);
+        column-gap: 14px;
+        row-gap: 4px;
+        padding: 16px;
+    }
+
+    .app-icon {
+        grid-row: 1 / span 3;
+        margin: 2px 0 0;
+        font-size: 1.5rem;
+    }
+
+    .app-item h3,
+    .app-item p,
+    .app-button {
+        grid-column: 2;
+    }
+
+    .app-button {
+        justify-self: start;
+        margin-top: 6px;
     }
 
     .award-body {
