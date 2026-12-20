@@ -20,7 +20,7 @@ James (Hung-Yang) Chang's personal portfolio website: a static single page built
 - `picture/` - web-sized profile photo (`profile.jpg`), favicon, university logos (`*-256.png`), pet photos
 
 ### Page structure
-Sticky top bar (section nav, language toggle, theme toggle, version history) → hero → stats strip → sections: `about-education`, `experience`, `skills`, `publications`, `app-gallery` (personal + academic projects), `awards`, `hobbies`.
+Sticky top bar (section nav, language toggle, theme toggle, version history) → hero → stats strip → sections: `about-education` (About summary only), `experience`, `skills`, `education`, `publications`, `app-gallery` (personal + academic projects), `awards`, `hobbies`. The hero, stats strip and sections are all inside `<main id="main">` (the skip link's target).
 
 Each section is `<section id>` containing `.section-header` (number, `h2`, `.minimize-btn`) and `.section-content > .section-inner`.
 
@@ -38,8 +38,8 @@ Each section is `<section id>` containing `.section-header` (number, `h2`, `.min
 - To add a language: add its `data-xx` attributes, a `#lang-xx` button in `.language-toggle`, and an entry in the `languages` object in the script
 
 **Theme (light/dark)**
-- Light tokens in `:root`, dark tokens in `body[data-theme="dark"]`; dark is the default
-- All colours must come from the variables, never hard-coded or inline
+- Light tokens in `:root`, dark tokens in `body[data-theme="dark"]`; with no saved choice the page follows the visitor's system setting (`prefers-color-scheme`), and only an explicit toggle is saved to localStorage
+- All colours must come from the variables, never hard-coded or inline (the print stylesheet overrides the variables to print on white)
 
 **Collapsible sections**
 - `.minimize-btn` toggles the `minimized` class on its section; CSS animates the collapse
