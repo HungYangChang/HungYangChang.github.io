@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>James (Hung-Yang) Chang — Senior AI Software Developer</title>
-    <meta name="description" content="Hung-Yang (James) Chang — Senior AI Software Developer at Cerence AI. LLM infrastructure, ML systems, inference optimization.">
+    <meta name="description" content="Hung-Yang (James) Chang — Senior AI Software Developer (AI / ML Engineer) at Cerence AI in Montreal, Canada. 5+ years in LLM infrastructure, fine-tuning, multi-agent systems and inference optimization.">
+    <link rel="canonical" href="https://hungyangchang.github.io/">
     <meta property="og:title" content="James (Hung-Yang) Chang — Senior AI Software Developer">
-    <meta property="og:description" content="LLM infrastructure, ML systems and inference optimization at Cerence AI.">
+    <meta property="og:description" content="5+ years in LLM infrastructure, fine-tuning and inference optimization. Senior AI Software Developer at Cerence AI, Montreal.">
+    <meta property="og:url" content="https://hungyangchang.github.io/">
+    <meta property="og:site_name" content="James (Hung-Yang) Chang">
     <meta property="og:image" content="https://hungyangchang.github.io/picture/profile.jpg">
+    <meta property="og:image:alt" content="James (Hung-Yang) Chang, Senior AI Software Developer">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="picture/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,11 +24,16 @@
 </head>
 <body data-theme="dark">
     <script>
-        // Apply the saved theme before first paint to avoid a flash
-        try { document.body.setAttribute('data-theme', localStorage.getItem('preferredTheme') || 'dark'); } catch (e) {}
+        // Apply the saved theme (or the visitor's system preference) before first paint to avoid a flash
+        (function () {
+            let theme = null;
+            try { theme = localStorage.getItem('preferredTheme'); } catch (e) {}
+            if (!theme) theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', theme);
+        })();
     </script>
     <canvas id="matrix-rain" aria-hidden="true"></canvas>
-    <a class="skip-link" href="#about-education">Skip to content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="topbar">
         <div class="topbar-inner">
@@ -32,6 +42,7 @@
                 <a href="#about-education" data-zh="關於我" data-fr="À propos">About</a>
                 <a href="#experience" data-zh="經歷" data-fr="Expérience">Experience</a>
                 <a href="#skills" data-zh="技能" data-fr="Compétences">Skills</a>
+                <a href="#education" data-zh="學歷" data-fr="Formation">Education</a>
                 <a href="#publications" data-zh="發表" data-fr="Publications">Publications</a>
                 <a href="#app-gallery" data-zh="專案" data-fr="Projets">Projects</a>
                 <a href="#awards" data-zh="獎項" data-fr="Prix">Awards</a>
@@ -39,16 +50,17 @@
             </nav>
             <div class="header-controls">
                 <div class="language-toggle" role="group" aria-label="Language">
-                    <button id="lang-en" class="lang-btn active" type="button">EN</button>
-                    <button id="lang-zh" class="lang-btn" type="button">中文</button>
-                    <button id="lang-fr" class="lang-btn" type="button">FR</button>
+                    <button id="lang-en" class="lang-btn active" type="button" lang="en" aria-pressed="true">EN</button>
+                    <button id="lang-zh" class="lang-btn" type="button" lang="zh-Hant" aria-pressed="false">中文</button>
+                    <button id="lang-fr" class="lang-btn" type="button" lang="fr" aria-pressed="false">FR</button>
                 </div>
                 <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle light / dark theme">☾</button>
                 <div class="version-toggle">
-                    <button id="version-history" class="version-btn" type="button" aria-label="Version history" aria-expanded="false">v2.1</button>
+                    <button id="version-history" class="version-btn" type="button" aria-label="v2.2 – Version history" aria-expanded="false">v2.2</button>
                     <div class="version-dropdown" hidden>
-                        <h4 data-zh="版本紀錄" data-fr="Historique des versions">Version History</h4>
+                        <p class="version-title" data-zh="版本紀錄" data-fr="Historique des versions">Version History</p>
                         <ul>
+                            <li><strong>v2.2</strong> <span data-zh="為招募人員與主管優化易讀性" data-fr="Lisibilité améliorée pour les recruteurs et les gestionnaires">Easier to scan for recruiters and hiring managers</span></li>
                             <li><strong>v2.1</strong> <span data-zh="新增法文版" data-fr="Ajout du français">Added French</span></li>
                             <li><strong>v2.0</strong> <span data-zh="全新設計，內容與 2026 年 11 月履歷同步" data-fr="Refonte et contenu aligné sur le CV de nov.&nbsp;2026">Redesign; content aligned with the Nov. 2026 CV</span></li>
                             <li><strong>v1.4</strong> <span data-zh="修正版本紀錄在正式環境的顯示問題" data-fr="Correction de l’affichage de l’historique des versions sur le site déployé">Fixed version history display on the deployed site</span></li>
@@ -64,20 +76,23 @@
     </header>
 
     <div class="container" id="top">
+        <main id="main" tabindex="-1">
         <div class="hero">
             <div class="portrait">
                 <img src="picture/profile.jpg" alt="James (Hung-Yang) Chang" class="profile-photo" width="675" height="900">
             </div>
             <div class="hero-text">
-                <p class="eyebrow"><span class="status-dot"></span><span data-zh="Cerence AI · 加拿大蒙特婁" data-fr="Cerence AI · Montréal, Canada">Cerence AI · Montreal, Canada</span></p>
+                <p class="eyebrow"><span data-zh="Cerence AI · 加拿大蒙特婁" data-fr="Cerence AI · Montréal, Canada">Cerence AI · Montreal, Canada</span></p>
                 <h1 data-zh="張宏暘 <span class='h1-alt'>James Chang</span>" data-fr="James <span class='h1-alt'>(Hung-Yang)</span> Chang">James <span class="h1-alt">(Hung-Yang)</span> Chang</h1>
                 <p class="subtitle" data-zh="資深 AI 軟體開發工程師 <span class='sep'>/</span> LLM 基礎架構與機器學習系統" data-fr="Développeur logiciel sénior en IA <span class='sep'>/</span> Infrastructure LLM et systèmes ML">Senior AI Software Developer <span class="sep">/</span> LLM Infrastructure &amp; ML Systems</p>
+                <p class="hero-stack" data-zh="Python <span class='sep'>·</span> PyTorch <span class='sep'>·</span> LLM 微調（LoRA / PEFT） <span class='sep'>·</span> 多代理系統（A2A、gRPC） <span class='sep'>·</span> FastAPI <span class='sep'>·</span> Azure / Databricks <span class='sep'>·</span> SLURM GPU 叢集" data-fr="Python <span class='sep'>·</span> PyTorch <span class='sep'>·</span> ajustement fin de LLM (LoRA / PEFT) <span class='sep'>·</span> systèmes multi-agents (A2A, gRPC) <span class='sep'>·</span> FastAPI <span class='sep'>·</span> Azure / Databricks <span class='sep'>·</span> grappes GPU SLURM">Python <span class="sep">·</span> PyTorch <span class="sep">·</span> LLM fine-tuning (LoRA / PEFT) <span class="sep">·</span> Multi-agent systems (A2A, gRPC) <span class="sep">·</span> FastAPI <span class="sep">·</span> Azure / Databricks <span class="sep">·</span> SLURM GPU clusters</p>
                 <div class="hero-actions">
                     <a class="btn btn-primary" href="attachment/CV_Hung_Yang_Chang_2026_11_30.pdf" target="_blank" rel="noopener">
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-zh="下載履歷" data-fr="Télécharger le CV">Download CV</span>
                         <small data-zh="2026.11" data-fr="nov. 2026">Nov. 2026</small>
                     </a>
-                    <a class="btn" href="mailto:hychangee@gmail.com"><svg class="icon icon-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="currentColor"/><path d="M5.5 8.5l6.5 4.6 6.5-4.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-fr="Courriel">Email</span></a>
+                    <a class="btn" href="mailto:hychangee@gmail.com"><svg class="icon icon-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="currentColor"/><path d="M5.5 8.5l6.5 4.6 6.5-4.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-fr="Courriel">Email</span>
+                        <small>hychangee@gmail.com</small></a>
                     <a class="btn" href="https://www.linkedin.com/in/hungyang/" target="_blank" rel="noopener"><svg class="icon icon-in" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
                     <a class="btn" href="https://github.com/HungYangChang" target="_blank" rel="noopener"><svg class="icon icon-gh" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
                     <a class="btn" href="https://scholar.google.com/citations?user=TXVBQjYAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="icon icon-scholar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L1.5 9.2 12 15l8.2-4.5v5.7h2V9.2z" fill="currentColor"/><path d="M5.5 13.2v3.6c0 1.5 3 3.2 6.500 3.200s6.500-1.700 6.500-3.200v-3.600L12 16.800z" fill="currentColor" opacity=".75"/></svg>Scholar</a>
@@ -87,24 +102,23 @@
 
         <dl class="stats" aria-label="Highlights">
             <div class="stat">
-                <dt data-zh="每月於量產車用平台處理的媒體指令" data-fr="commandes multimédias traitées chaque mois en production">monthly media commands served in production</dt>
+                <dt data-zh="年產業與應用機器學習研究經驗" data-fr="ans d’expérience en industrie et en recherche appliquée en ML">years of industry + applied ML research experience</dt>
+                <dd data-fr="5&nbsp;+">5+</dd>
+            </div>
+            <div class="stat">
+                <dt data-zh="每月處理的量產車用 AI 助理指令" data-fr="commandes d’assistant IA automobile traitées chaque mois en production">production in-car AI assistant commands handled per month</dt>
                 <dd data-fr="1&nbsp;M+">1M+</dd>
             </div>
             <div class="stat">
-                <dt data-zh="微調後完整工具呼叫精確比對率" data-fr="appels d’outils entièrement exacts après ajustement fin LoRA">full tool-call exact match after LoRA fine-tuning</dt>
+                <dt data-zh="LoRA 微調後的工具呼叫準確率" data-fr="exactitude des appels d’outils après ajustement fin LoRA">tool-call accuracy after LoRA fine-tuning</dt>
                 <dd data-fr="94&nbsp;%">94%</dd>
             </div>
             <div class="stat">
-                <dt data-zh="INT8 部署後 p95 延遲（原為 1,250 ms）" data-fr="latence p95 avec INT8, contre 1&nbsp;250&nbsp;ms auparavant">p95 latency with INT8, down from 1,250 ms</dt>
-                <dd data-fr="198,5<small>ms</small>">198.5<small>ms</small></dd>
-            </div>
-            <div class="stat">
-                <dt data-zh="多代理平台正式環境可用率" data-fr="disponibilité en production, plateforme multi-agents">production uptime, multi-agent platform</dt>
-                <dd data-fr="99,9&nbsp;%">99.9%</dd>
+                <dt data-zh="INT8 量化後 p95 延遲降低（1,250 → 198.5 ms）" data-fr="latence p95 réduite grâce à la quantification INT8 (1&nbsp;250 → 198,5&nbsp;ms)">lower p95 latency with INT8 quantization (1,250 → 198.5 ms)</dt>
+                <dd data-zh="6 倍" data-fr="6&nbsp;×">6×</dd>
             </div>
         </dl>
 
-        <main>
             <section id="about-education">
                 <div class="section-header">
                     <span class="sec-num">01</span>
@@ -112,33 +126,8 @@
                     <button class="minimize-btn" data-section="about-education" type="button" aria-label="Collapse section" aria-expanded="true">−</button>
                 </div>
                 <div class="section-content"><div class="section-inner">
-                    <p class="lead" data-zh="資深 AI 軟體開發工程師，擁有 5 年以上的產業與應用機器學習研究經驗，涵蓋 LLM 基礎架構、分散式系統與推論最佳化。打造每月處理 100 萬以上指令的量產 AI 協調服務，並具備 GPU 微調、模型評估、智慧路由、量化與雲端可觀測性的實戰經驗。曾發表高效率 AI 推論與神經架構搜尋相關研究。" data-fr="Développeur logiciel sénior en IA cumulant plus de 5&nbsp;ans d’expérience en industrie et en recherche appliquée en apprentissage automatique, couvrant l’infrastructure LLM, les systèmes distribués et l’optimisation de l’inférence. Je conçois des services d’orchestration d’IA en production qui traitent plus d’un&nbsp;million de commandes par mois, avec une expérience pratique de l’ajustement fin sur GPU, de l’évaluation de modèles, du routage intelligent, de la quantification et de l’observabilité infonuagique. Auteur de travaux de recherche publiés sur l’inférence IA efficace et la recherche d’architecture neuronale.">Senior AI Software Developer with 5+ years of combined industry and applied ML research experience across LLM infrastructure, distributed systems and inference optimization. I build production AI orchestration services handling 1&nbsp;million+ monthly commands, with hands-on experience in GPU fine-tuning, model evaluation, intelligent routing, quantization and cloud observability. Published research on efficient AI inference and neural architecture search.</p>
-
-                    <h3 class="sub-heading" data-zh="學歷" data-fr="Formation">Education</h3>
-                    <div class="edu-list">
-                        <div class="edu">
-                            <div class="university-logo"><img src="picture/mcgill-256.png" alt="McGill University" loading="lazy" width="202" height="256"></div>
-                            <div class="edu-main">
-                                <h4><a href="https://www.mcgill.ca/ece/" data-fr-href="https://www.mcgill.ca/ece/fr" target="_blank" rel="noopener" data-zh="麥基爾大學（McGill University）" data-fr="Université McGill">McGill University</a></h4>
-                                <p data-zh="電機與電腦工程碩士（<a href='https://escholarship.mcgill.ca/concern/theses/bg257k93x' target='_blank' rel='noopener'>論文</a>）" data-fr="M.&nbsp;Sc., génie électrique et informatique (<a href='https://escholarship.mcgill.ca/concern/theses/bg257k93x' target='_blank' rel='noopener'>mémoire</a>)">MSc, Electrical &amp; Computer Engineering (<a href="https://escholarship.mcgill.ca/concern/theses/bg257k93x" target="_blank" rel="noopener">thesis</a>)</p>
-                            </div>
-                            <div class="edu-side">
-                                <span class="date" data-fr="sept. 2020 – févr. 2023">Sep. 2020 – Feb. 2023</span>
-                                <span class="gpa" data-fr="Moyenne&nbsp;: 4,0 / 4,0">GPA 4.0 / 4.0</span>
-                            </div>
-                        </div>
-                        <div class="edu">
-                            <div class="university-logo"><img src="picture/nthu-256.png" alt="National Tsing Hua University" loading="lazy" width="256" height="256"></div>
-                            <div class="edu-main">
-                                <h4><a href="https://dee.site.nthu.edu.tw/index.php?Lang=en" data-zh-href="https://dee.site.nthu.edu.tw/index.php?Lang=zh-tw" target="_blank" rel="noopener" data-zh="國立清華大學（台灣新竹）" data-fr="Université nationale Tsing Hua, Taïwan">National Tsing Hua University, Taiwan</a></h4>
-                                <p data-zh="電機工程學士" data-fr="B.&nbsp;Sc., génie électrique">B.S., Electrical Engineering</p>
-                            </div>
-                            <div class="edu-side">
-                                <span class="date" data-fr="sept. 2014 – juin 2018">Sep. 2014 – Jun. 2018</span>
-                                <span class="gpa" data-fr="Moyenne&nbsp;: 3,99&nbsp;/&nbsp;4,3 (3,87&nbsp;/&nbsp;4,0)">GPA 3.99 / 4.3 (3.87 / 4.0)</span>
-                            </div>
-                        </div>
-                    </div>
+                    <p class="lead" data-zh="資深 AI 軟體開發工程師，擁有 5 年以上的產業與應用機器學習研究經驗，涵蓋 LLM 基礎架構、分散式系統與推論最佳化。我在 Cerence AI 負責車用 LLM 語音助理的媒體領域，從 GPU 微調、模型評估到每月處理 100 萬以上指令的量產協調服務皆一手包辦。" data-fr="Développeur logiciel sénior en IA cumulant plus de 5&nbsp;ans d’expérience en industrie et en recherche appliquée en apprentissage automatique, couvrant l’infrastructure LLM, les systèmes distribués et l’optimisation de l’inférence. Chez Cerence AI, je suis responsable du domaine Média de l’assistant LLM automobile, de l’ajustement fin sur GPU et de l’évaluation de modèles jusqu’au service d’orchestration en production qui traite plus d’un&nbsp;million de commandes par mois.">Senior AI Software Developer with 5+ years of combined industry and applied ML research experience across LLM infrastructure, distributed systems and inference optimization. At Cerence AI I own the media domain of a production in-car LLM assistant, end to end: GPU fine-tuning, model evaluation, and the orchestration service handling 1&nbsp;million+ commands a month.</p>
+                    <p class="lead" data-zh="共同主導以 Google A2A 協定打造的多代理平台 Cerence AgentLink，並於 2026 年獲頒 Cerence Alliance 團隊獎（代理式工程）。曾發表高效率 AI 推論與神經架構搜尋相關研究；麥基爾大學電機與電腦工程碩士（GPA 4.0）。" data-fr="Codirection de Cerence AgentLink, une plateforme multi-agents fondée sur le protocole A2A de Google, récompensée par le prix d’équipe Cerence Alliance&nbsp;2026 pour l’ingénierie agentique. Auteur de travaux publiés sur l’inférence IA efficace et la recherche d’architecture neuronale; M.&nbsp;Sc. en génie électrique et informatique de l’Université McGill (moyenne de 4,0).">Co-led Cerence AgentLink, a multi-agent platform built on Google's A2A protocol, recognized with the 2026 Cerence Alliance Team Award for agentic engineering. Published research on efficient AI inference and neural architecture search; MSc in Electrical &amp; Computer Engineering from McGill (GPA 4.0).</p>
                 </div></div>
             </section>
 
@@ -156,15 +145,15 @@
                             <span class="xp-loc" data-zh="加拿大蒙特婁" data-fr="Montréal, Canada">Montreal, Canada</span>
                         </div>
                         <div class="xp-body">
-                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/cerence.svg" alt="Cerence AI" loading="lazy"></div><div class="xp-title"><h3><a href="https://www.cerence.com/" target="_blank" rel="noopener">Cerence AI</a> <span class="xp-team">Cloud Platform Innovations</span></h3>
+                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/cerence.svg" alt="" loading="lazy"></div><div class="xp-title"><h3><a href="https://www.cerence.com/" target="_blank" rel="noopener">Cerence AI</a> <span class="xp-team">Cloud Platform Innovations</span></h3>
                             <p class="xp-role" data-zh="資深 AI 軟體開發工程師、媒體領域負責人" data-fr="Développeur logiciel sénior en IA, responsable du domaine Média">Senior AI Software Developer, Media Domain Owner</p></div></div>
                             <ul>
                                 <li data-zh="架構並上線<a href='https://www.cerence.com/platforms/cerence-xui' target='_blank' rel='noopener'>量產車用語音助理</a>的 LLM 函式呼叫協調服務，於各大車廠平台每月處理 <strong>100 萬以上</strong>媒體指令。" data-fr="Conception et mise en production de l’orchestration d’appels de fonctions par LLM pour des <a href='https://www.cerence.com/platforms/cerence-xui' target='_blank' rel='noopener'>assistants automobiles en production</a>, traitant <strong>plus d’un&nbsp;million</strong> de commandes multimédias par mois sur les plateformes de grands constructeurs automobiles.">Architected and shipped LLM function-calling orchestration for <a href="https://www.cerence.com/platforms/cerence-xui" target="_blank" rel="noopener">production automotive assistants</a>, serving <strong>1 million+</strong> monthly media commands across major OEM platforms.</li>
-                                <li data-zh="在搭載 NVIDIA H200 GPU 的多節點 SLURM 叢集上建置 LoRA 微調與評估流程，媒體操作的完整工具呼叫精確比對率達 <strong>94%</strong>。" data-fr="Mise en place de flux d’ajustement fin LoRA et d’évaluation sur des grappes SLURM multinœuds équipées de GPU NVIDIA H200&nbsp;: <strong>94&nbsp;%</strong> de correspondance exacte complète des appels d’outils pour les opérations multimédias.">Built LoRA fine-tuning and evaluation workflows on multi-node SLURM clusters with NVIDIA H200 GPUs; achieved <strong>94%</strong> full tool-call exact match for media operations.</li>
-                                <li data-zh="以 T5Gemma2 與類別專屬提示詞設計兩階段、類別感知的工具路由；分類器實驗達到 <strong>99.5%</strong> 類別準確率，並設計工具篩選機制，將 <strong>80 個函式</strong>的目錄縮減為每次請求 <strong>1–9</strong> 個候選。" data-fr="Conception d’un routage d’outils en deux étapes, sensible aux catégories, avec T5Gemma2 et des prompts propres à chaque catégorie&nbsp;: <strong>99,5&nbsp;%</strong> d’exactitude de catégorie lors d’une expérience de classification, et conception d’un filtrage d’outils réduisant un catalogue de <strong>80&nbsp;fonctions</strong> à <strong>1 à 9</strong> candidats par requête.">Designed two-stage, class-aware tool routing with T5Gemma2 and category-specific prompts; achieved <strong>99.5%</strong> category accuracy in a classifier experiment and designed tool filtering to narrow an <strong>80-function</strong> catalog to <strong>1–9</strong> candidates per request.</li>
-                                <li data-zh="評測硬體感知的 INT8 分類器部署，在不同 CPU 配置下將單一請求 p95 延遲由 <strong>1,250 ms</strong> 降至 <strong>198.5 ms</strong>，並於並行數 20 時達到 <strong>20.1 requests/s</strong>，準確率僅下降 <strong>0.4 個百分點</strong>。" data-fr="Évaluation comparative du déploiement d’un classifieur INT8 adapté au matériel&nbsp;: latence p95 par requête réduite de <strong>1&nbsp;250&nbsp;ms</strong> à <strong>198,5&nbsp;ms</strong> selon la configuration CPU, et débit de <strong>20,1&nbsp;requêtes/s</strong> à un niveau de concurrence de 20, pour une baisse d’exactitude de <strong>0,4&nbsp;point de pourcentage</strong>.">Benchmarked hardware-aware INT8 classifier deployment, reducing single-request p95 latency from <strong>1,250 ms</strong> to <strong>198.5 ms</strong> across CPU configurations and reaching <strong>20.1 requests/s</strong> at concurrency 20, with a <strong>0.4 percentage-point</strong> accuracy decrease.</li>
-                                <li data-zh="開發自動化 LLM 基準測試，涵蓋 <strong>68 個工具</strong>與 <strong>1,387 個測試案例</strong>，用於模型比較、參數層級準確率、延遲分析與模型遷移回歸測試。" data-fr="Développement d’un banc d’essai automatisé pour LLM couvrant <strong>68&nbsp;outils</strong> et <strong>1&nbsp;387&nbsp;cas de test</strong>, pour la comparaison de modèles, l’exactitude au niveau des arguments, le profilage de la latence et les tests de régression lors des migrations.">Developed an automated LLM benchmark covering <strong>68 tools</strong> and <strong>1,387 test cases</strong> for model comparison, argument-level accuracy, latency profiling and migration regression testing.</li>
                                 <li data-zh="共同主導 Cerence AgentLink——以 Google <a href='https://github.com/a2aproject/a2a' target='_blank' rel='noopener'>A2A 協定</a>為基礎的非同步 gRPC 多代理微服務平台，維持 <strong>99.9%</strong> 的正式環境服務可用率。" data-fr="Codirection de Cerence AgentLink, une plateforme de microservices multi-agents asynchrone basée sur gRPC et bâtie sur le <a href='https://github.com/a2aproject/a2a' target='_blank' rel='noopener'>protocole A2A</a> de Google, avec une disponibilité en production maintenue à <strong>99,9&nbsp;%</strong>.">Co-led Cerence AgentLink, an asynchronous gRPC-based multi-agent microservices platform built on Google's <a href="https://github.com/a2aproject/a2a" target="_blank" rel="noopener">A2A protocol</a>, sustaining <strong>99.9%</strong> production service uptime.</li>
+                                <li data-zh="在多節點 SLURM 叢集（NVIDIA H200 GPU）上建置 LoRA 微調與評估流程，媒體操作的完整工具呼叫精確比對率達 <strong>94%</strong>。" data-fr="<strong>94&nbsp;%</strong> de correspondance exacte complète des appels d’outils pour les opérations multimédias, grâce à des flux d’ajustement fin LoRA et d’évaluation sur des grappes SLURM multinœuds (GPU NVIDIA H200).">Reached <strong>94%</strong> full tool-call exact match on media operations by building LoRA fine-tuning and evaluation workflows on multi-node SLURM clusters (NVIDIA H200 GPUs).</li>
+                                <li data-zh="評測硬體感知的 INT8 分類器部署，在不同 CPU 配置下將單一請求 p95 延遲降低 <strong>6 倍</strong>（<strong>1,250 → 198.5 ms</strong>），並於並行數 20 時達 <strong>20.1 requests/s</strong>，準確率僅下降 <strong>0.4 個百分點</strong>。" data-fr="Latence p95 par requête réduite de <strong>6&nbsp;fois</strong> (<strong>1&nbsp;250 → 198,5&nbsp;ms</strong>) lors de l’évaluation comparative, sur plusieurs configurations CPU, d’un déploiement de classifieur INT8 adapté au matériel&nbsp;; débit de <strong>20,1&nbsp;requêtes/s</strong> à une concurrence de 20, pour une baisse d’exactitude de seulement <strong>0,4&nbsp;point</strong>.">Cut single-request p95 latency <strong>6×</strong> (<strong>1,250 → 198.5 ms</strong>) in benchmarks of a hardware-aware INT8 classifier deployment across CPU configurations, reaching <strong>20.1 requests/s</strong> at concurrency 20 with only a <strong>0.4-point</strong> accuracy drop.</li>
+                                <li data-zh="設計兩階段、類別感知的工具路由（T5Gemma2 與類別專屬提示詞），將 <strong>80 個函式</strong>的目錄縮減為每次請求 <strong>1–9</strong> 個候選；分類器實驗達 <strong>99.5%</strong> 類別準確率。" data-fr="Conception d’un routage d’outils en deux étapes, sensible aux catégories (T5Gemma2 et prompts propres à chaque catégorie), qui réduit un catalogue de <strong>80&nbsp;fonctions</strong> à <strong>1 à 9</strong> candidats par requête; <strong>99,5&nbsp;%</strong> d’exactitude de catégorie lors d’une expérience de classification.">Designed two-stage, class-aware tool routing (T5Gemma2 + category-specific prompts) that narrows an <strong>80-function</strong> catalog to <strong>1–9</strong> candidates per request; <strong>99.5%</strong> category accuracy in a classifier experiment.</li>
+                                <li data-zh="開發自動化 LLM 基準測試，涵蓋 <strong>68 個工具</strong>與 <strong>1,387 個測試案例</strong>，用於模型比較、參數層級準確率、延遲分析與模型遷移回歸測試。" data-fr="Développement d’un banc d’essai automatisé pour LLM couvrant <strong>68&nbsp;outils</strong> et <strong>1&nbsp;387&nbsp;cas de test</strong>, pour la comparaison de modèles, l’exactitude au niveau des arguments, le profilage de la latence et les tests de régression lors des migrations.">Developed an automated LLM benchmark covering <strong>68 tools</strong> and <strong>1,387 test cases</strong> for model comparison, argument-level accuracy, latency profiling and migration regression testing.</li>
                                 <li data-zh="以 Pytest 與 ReportPortal 建立自動化 CI/CD 品質關卡（程式碼覆蓋率 <strong>95% 以上</strong>），並建置 Azure／Databricks 延遲與效能遙測，涵蓋每月 <strong>300 萬以上</strong>指令。" data-fr="Mise en place de contrôles de qualité CI/CD automatisés avec Pytest et ReportPortal (couverture de code de <strong>plus de 95&nbsp;%</strong>), ainsi que d’une télémétrie de latence et de performance sur Azure/Databricks pour <strong>plus de 3&nbsp;millions</strong> de commandes par mois.">Built automated CI/CD quality gates with Pytest and ReportPortal (<strong>95%+</strong> code coverage), and Azure/Databricks latency and performance telemetry for <strong>3 million+</strong> monthly commands.</li>
                             </ul>
                         </div>
@@ -176,7 +165,7 @@
                             <span class="xp-loc" data-zh="加拿大安大略（遠端）" data-fr="Ontario, Canada (à distance)">Ontario, Canada (Remote)</span>
                         </div>
                         <div class="xp-body">
-                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/opentensor.png" alt="Opentensor" loading="lazy"></div><div class="xp-title"><h3><a href="https://bittensor.com/about" target="_blank" rel="noopener">Opentensor</a> <span class="xp-team" data-zh="Bittensor（開源機器學習）" data-fr="Bittensor (ML open source)">Bittensor (Open-source ML)</span></h3>
+                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/opentensor.png" alt="" loading="lazy"></div><div class="xp-title"><h3><a href="https://bittensor.com/about" target="_blank" rel="noopener">Opentensor</a> <span class="xp-team" data-zh="Bittensor（開源機器學習）" data-fr="Bittensor (ML open source)">Bittensor (Open-source ML)</span></h3>
                             <p class="xp-role" data-zh="機器學習工程師（約聘）" data-fr="Ingénieur en apprentissage automatique, contractuel">Machine Learning Engineer, contractor</p></div></div>
                             <ul>
                                 <li data-zh="微調並集成多個 LLM 用於去中心化文字生成，在 <a href='https://github.com/opentensor/bittensor' target='_blank' rel='noopener'>Bittensor 網路</a>獎勵機制下取得頂尖評分。" data-fr="Ajustement fin et combinaison par ensembles de LLM pour la génération de texte décentralisée, avec des scores de premier rang selon le mécanisme de récompense du <a href='https://github.com/opentensor/bittensor' target='_blank' rel='noopener'>réseau Bittensor</a>.">Fine-tuned and ensembled LLMs for decentralized text generation, achieving top-tier scores under the <a href="https://github.com/opentensor/bittensor" target="_blank" rel="noopener">Bittensor network</a> reward mechanism.</li>
@@ -190,7 +179,7 @@
                             <span class="xp-loc" data-zh="加拿大蒙特婁" data-fr="Montréal, Canada">Montreal, Canada</span>
                         </div>
                         <div class="xp-body">
-                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/mcgill-256.png" alt="McGill University" loading="lazy"></div><div class="xp-title"><h3><a href="https://www.meil.ece.mcgill.ca/" target="_blank" rel="noopener" data-zh="麥基爾大學" data-fr="Université McGill">McGill University</a> <span class="xp-team">Edge Intelligence Lab</span></h3>
+                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/mcgill-256.png" alt="" loading="lazy"></div><div class="xp-title"><h3><a href="https://www.meil.ece.mcgill.ca/" target="_blank" rel="noopener" data-zh="麥基爾大學" data-fr="Université McGill">McGill University</a> <span class="xp-team">Edge Intelligence Lab</span></h3>
                             <p class="xp-role" data-zh="研究生研究助理" data-fr="Auxiliaire de recherche aux cycles supérieurs">Graduate Research Assistant</p></div></div>
                             <ul>
                                 <li data-zh="提出異質邊緣 BERT 推論管線，相較最佳同質基準，吞吐量提升 <strong>49%</strong>、能耗延遲乘積降低 <strong>61%</strong>。 <a class='ref' href='https://link.springer.com/article/10.1007/s11265-022-01814-y' target='_blank' rel='noopener'>JSPS'22</a>" data-fr="Proposition d’un pipeline hétérogène d’inférence BERT en périphérie, offrant un débit supérieur de <strong>49&nbsp;%</strong> et un produit énergie-délai inférieur de <strong>61&nbsp;%</strong> par rapport à la meilleure référence homogène. <a class='ref' href='https://link.springer.com/article/10.1007/s11265-022-01814-y' target='_blank' rel='noopener'>JSPS'22</a>">Proposed a heterogeneous edge BERT inference pipeline, achieving <strong>49%</strong> higher throughput and <strong>61%</strong> lower energy-delay product versus the best homogeneous baseline. <a class="ref" href="https://link.springer.com/article/10.1007/s11265-022-01814-y" target="_blank" rel="noopener">JSPS'22</a></li>
@@ -205,7 +194,7 @@
                             <span class="xp-loc" data-zh="美國加州聖荷西" data-fr="San Jose, Californie, États-Unis">San Jose, CA, USA</span>
                         </div>
                         <div class="xp-body">
-                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/pub-ibm.png" alt="IBM" loading="lazy"></div><div class="xp-title"><h3><a href="https://research.ibm.com/projects/neuromorphic-devices-and-systems" target="_blank" rel="noopener">IBM Research</a> <span class="xp-team">Neuromorphic Devices and Architectures</span></h3>
+                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/pub-ibm.png" alt="" loading="lazy"></div><div class="xp-title"><h3><a href="https://research.ibm.com/projects/neuromorphic-devices-and-systems" target="_blank" rel="noopener">IBM Research</a> <span class="xp-team">Neuromorphic Devices and Architectures</span></h3>
                             <p class="xp-role" data-zh="研究實習生" data-fr="Stagiaire de recherche">Research Intern</p></div></div>
                             <ul>
                                 <li data-zh="最佳化類比 AI 加速器微架構，於深度神經網路訓練達到 <strong>12–14 TOPS/W</strong> 的能源效率。 <a class='ref' href='https://ieeexplore.ieee.org/document/8792205' target='_blank' rel='noopener'>IBM Journal of R&amp;D'19</a>" data-fr="Optimisation de la microarchitecture d’un accélérateur d’IA analogique, atteignant une efficacité énergétique de <strong>12 à 14&nbsp;TOPS/W</strong> pour l’entraînement de réseaux de neurones profonds. <a class='ref' href='https://ieeexplore.ieee.org/document/8792205' target='_blank' rel='noopener'>IBM Journal of R&amp;D'19</a>">Optimized analog AI accelerator microarchitecture, achieving <strong>12–14 TOPS/W</strong> energy efficiency for deep neural network training workloads. <a class="ref" href="https://ieeexplore.ieee.org/document/8792205" target="_blank" rel="noopener">IBM Journal of R&amp;D'19</a></li>
@@ -219,7 +208,7 @@
                             <span class="xp-loc" data-zh="台灣新竹" data-fr="Hsinchu, Taïwan">Hsinchu, Taiwan</span>
                         </div>
                         <div class="xp-body">
-                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/nctu-256.png" alt="National Chiao Tung University" loading="lazy"></div><div class="xp-title"><h3><a href="https://dsml411.github.io/dsml/en_about.html" target="_blank" rel="noopener" data-zh="國立交通大學" data-fr="Université nationale Chiao Tung">National Chiao Tung University</a> <span class="xp-team">DSML Group</span></h3>
+                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/nctu-256.png" alt="" loading="lazy"></div><div class="xp-title"><h3><a href="https://dsml411.github.io/dsml/en_about.html" target="_blank" rel="noopener" data-zh="國立交通大學" data-fr="Université nationale Chiao Tung">National Chiao Tung University</a> <span class="xp-team">DSML Group</span></h3>
                             <p class="xp-role" data-zh="研究助理" data-fr="Assistant de recherche">Research Assistant</p></div></div>
                             <ul>
                                 <li data-zh="在 FinFET 平台上打造理想線性的神經形態突觸，具備寬廣（<strong>20 倍</strong>）的權重調整窗口。 <a class='ref' href='https://ieeexplore.ieee.org/document/8776488' target='_blank' rel='noopener'>Symposium on VLSI'19</a>" data-fr="Réalisation de synapses neuromorphiques à linéarité idéale sur une plateforme FinFET, avec une large fenêtre d’ajustement des poids (<strong>20×</strong>). <a class='ref' href='https://ieeexplore.ieee.org/document/8776488' target='_blank' rel='noopener'>Symposium on VLSI'19</a>">Built ideal-linearity neuromorphic synapses on a FinFET platform with a wide (<strong>20×</strong>) weight-tuning window. <a class="ref" href="https://ieeexplore.ieee.org/document/8776488" target="_blank" rel="noopener">Symposium on VLSI'19</a></li>
@@ -233,7 +222,7 @@
                             <span class="xp-loc" data-zh="台灣新竹" data-fr="Hsinchu, Taïwan">Hsinchu, Taiwan</span>
                         </div>
                         <div class="xp-body">
-                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/nthu-256.png" alt="National Tsing Hua University" loading="lazy"></div><div class="xp-title"><h3><a href="https://sisal.ee.nthu.edu.tw/" target="_blank" rel="noopener" data-zh="國立清華大學" data-fr="Université nationale Tsing Hua">National Tsing Hua University</a> <span class="xp-team">SISAL</span></h3>
+                            <div class="xp-head"><div class="university-logo award-logo"><img src="picture/nthu-256.png" alt="" loading="lazy"></div><div class="xp-title"><h3><a href="https://sisal.ee.nthu.edu.tw/" target="_blank" rel="noopener" data-zh="國立清華大學" data-fr="Université nationale Tsing Hua">National Tsing Hua University</a> <span class="xp-team">SISAL</span></h3>
                             <p class="xp-role" data-zh="大學部專題研究生" data-fr="Chercheur de premier cycle">Undergraduate Researcher</p></div></div>
                             <ul>
                                 <li data-zh="完成 CMOS 影像感測器讀取電路的晶片下線（tape-out）。 <a class='ref' href='https://ca43f59c-18e6-44e2-ac84-00cf96f52e85.filesusr.com/ugd/131064_52b3800b9c97485c9d0b2981aafdcc01.pdf' target='_blank' rel='noopener'>設計報告</a>" data-fr="Envoi en fabrication (tape-out) d’une puce de circuit de lecture pour capteur d’images CMOS. <a class='ref' href='https://ca43f59c-18e6-44e2-ac84-00cf96f52e85.filesusr.com/ugd/131064_52b3800b9c97485c9d0b2981aafdcc01.pdf' target='_blank' rel='noopener'>Rapport de conception</a>">Taped out a CMOS image sensor readout circuit chip. <a class="ref" href="https://ca43f59c-18e6-44e2-ac84-00cf96f52e85.filesusr.com/ugd/131064_52b3800b9c97485c9d0b2981aafdcc01.pdf" target="_blank" rel="noopener">Design report</a></li>
@@ -254,31 +243,31 @@
                 <div class="section-content"><div class="section-inner">
                     <div class="skills-section">
                         <div class="skill-category">
-                            <h4 data-zh="程式語言與機器學習" data-fr="Programmation et ML">Programming &amp; ML</h4>
+                            <h3 data-zh="程式語言與機器學習" data-fr="Programmation et ML">Programming &amp; ML</h3>
                             <ul class="chips">
-                                <li>Python</li><li>SQL</li><li>PyTorch</li><li>TensorFlow</li><li data-fr="Python asynchrone">Asynchronous Python</li><li>LoRA / PEFT</li><li>RAG</li><li>FAISS</li><li data-fr="Appel de fonctions">Function calling</li><li data-fr="Évaluation de modèles">Model evaluation</li>
+                                <li class="chip-primary">Python</li><li class="chip-primary">PyTorch</li><li class="chip-primary">LoRA / PEFT</li><li>SQL</li><li>TensorFlow</li><li data-fr="Python asynchrone">Asynchronous Python</li><li data-fr="Transformeurs (BERT, T5Gemma)">Transformers (BERT, T5Gemma)</li><li>RAG</li><li>FAISS</li><li data-fr="Appel de fonctions">Function calling</li>
                             </ul>
                         </div>
                         <div class="skill-category">
-                            <h4 data-zh="AI 基礎架構" data-fr="Infrastructure d’IA">AI Infrastructure</h4>
+                            <h3 data-zh="AI 基礎架構" data-fr="Infrastructure d’IA">AI Infrastructure</h3>
                             <ul class="chips">
-                                <li>SLURM</li><li data-fr="Entraînement distribué sur GPU">Distributed GPU training</li><li data-fr="Quantification INT8">INT8 quantization</li><li data-fr="Service de modèles">Model serving</li><li data-fr="Benchmarks d’inférence">Inference benchmarking</li><li>Azure ML</li>
+                                <li class="chip-primary">SLURM</li><li data-fr="Entraînement distribué sur GPU (NVIDIA H200)">Distributed GPU training (NVIDIA H200)</li><li class="chip-primary" data-fr="Systèmes multi-agents (A2A)">Multi-agent systems (A2A)</li><li data-fr="Benchmarks et évaluation de LLM">LLM benchmarking &amp; evaluation</li><li data-fr="Quantification INT8">INT8 quantization</li><li data-fr="Service de modèles">Model serving</li><li data-fr="Benchmarks d’inférence">Inference benchmarking</li><li>Azure ML</li>
                             </ul>
                         </div>
                         <div class="skill-category">
-                            <h4 data-zh="後端與雲端" data-fr="Backend et infonuagique">Backend &amp; Cloud</h4>
+                            <h3 data-zh="後端與雲端" data-fr="Backend et infonuagique">Backend &amp; Cloud</h3>
                             <ul class="chips">
-                                <li>gRPC</li><li>FastAPI</li><li>Flask</li><li data-fr="API REST">REST APIs</li><li>Microservices</li><li>Azure</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Terraform</li><li>Linux</li><li>GitLab CI/CD</li><li>GitHub Actions</li>
+                                <li class="chip-primary">gRPC</li><li>FastAPI</li><li>Flask</li><li data-fr="API REST">REST APIs</li><li>Microservices</li><li class="chip-primary">Azure</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Terraform</li><li>Linux</li><li>GitLab CI/CD</li><li>GitHub Actions</li>
                             </ul>
                         </div>
                         <div class="skill-category">
-                            <h4 data-zh="資料與可靠性" data-fr="Données et fiabilité">Data &amp; Reliability</h4>
+                            <h3 data-zh="資料與可靠性" data-fr="Données et fiabilité">Data &amp; Reliability</h3>
                             <ul class="chips">
                                 <li>Databricks</li><li>Spark / PySpark</li><li data-fr="Télémétrie">Telemetry</li><li data-fr="Observabilité">Observability</li><li>Pytest</li><li>ReportPortal</li><li data-fr="Tests de régression automatisés">Automated regression testing</li>
                             </ul>
                         </div>
                         <div class="skill-category">
-                            <h4 data-zh="AI 輔助開發" data-fr="Programmation assistée par IA">AI Coding</h4>
+                            <h3 data-zh="AI 輔助開發" data-fr="Programmation assistée par IA">AI Coding</h3>
                             <ul class="chips">
                                 <li class="chip-primary">Claude Code <span data-zh="主力，自 2025 年 12 月" data-fr="outil principal, depuis déc. 2025">primary, since Dec. 2025</span></li><li>Codex</li><li>Cursor</li><li>Windsurf <span data-zh="自 2024 年 12 月" data-fr="depuis déc. 2024">since Dec. 2024</span></li>
                             </ul>
@@ -287,9 +276,43 @@
                 </div></div>
             </section>
 
-            <section id="publications">
+            <section id="education">
                 <div class="section-header">
                     <span class="sec-num">04</span>
+                    <h2 data-zh="學歷" data-fr="Formation">Education</h2>
+                    <button class="minimize-btn" data-section="education" type="button" aria-label="Collapse section" aria-expanded="true">−</button>
+                </div>
+                <div class="section-content"><div class="section-inner">
+                    <div class="edu-list">
+                        <div class="edu">
+                            <div class="university-logo"><img src="picture/mcgill-256.png" alt="" loading="lazy" width="202" height="256"></div>
+                            <div class="edu-main">
+                                <h3><a href="https://www.mcgill.ca/ece/" data-fr-href="https://www.mcgill.ca/ece/fr" target="_blank" rel="noopener" data-zh="麥基爾大學（McGill University）" data-fr="Université McGill">McGill University</a></h3>
+                                <p data-zh="電機與電腦工程碩士（<a href='https://escholarship.mcgill.ca/concern/theses/bg257k93x' target='_blank' rel='noopener'>論文</a>）" data-fr="M.&nbsp;Sc., génie électrique et informatique (<a href='https://escholarship.mcgill.ca/concern/theses/bg257k93x' target='_blank' rel='noopener'>mémoire</a>)">MSc, Electrical &amp; Computer Engineering (<a href="https://escholarship.mcgill.ca/concern/theses/bg257k93x" target="_blank" rel="noopener">thesis</a>)</p>
+                            </div>
+                            <div class="edu-side">
+                                <span class="date" data-fr="sept. 2020 – févr. 2023">Sep. 2020 – Feb. 2023</span>
+                                <span class="gpa" data-fr="Moyenne&nbsp;: 4,0 / 4,0">GPA 4.0 / 4.0</span>
+                            </div>
+                        </div>
+                        <div class="edu">
+                            <div class="university-logo"><img src="picture/nthu-256.png" alt="" loading="lazy" width="256" height="256"></div>
+                            <div class="edu-main">
+                                <h3><a href="https://dee.site.nthu.edu.tw/index.php?Lang=en" data-zh-href="https://dee.site.nthu.edu.tw/index.php?Lang=zh-tw" target="_blank" rel="noopener" data-zh="國立清華大學（台灣新竹）" data-fr="Université nationale Tsing Hua, Taïwan">National Tsing Hua University, Taiwan</a></h3>
+                                <p data-zh="電機工程學士" data-fr="B.&nbsp;Sc., génie électrique">B.S., Electrical Engineering</p>
+                            </div>
+                            <div class="edu-side">
+                                <span class="date" data-fr="sept. 2014 – juin 2018">Sep. 2014 – Jun. 2018</span>
+                                <span class="gpa" data-fr="Moyenne&nbsp;: 3,99&nbsp;/&nbsp;4,3 (3,87&nbsp;/&nbsp;4,0)">GPA 3.99 / 4.3 (3.87 / 4.0)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div></div>
+            </section>
+
+            <section id="publications">
+                <div class="section-header">
+                    <span class="sec-num">05</span>
                     <h2 data-zh="精選學術發表" data-fr="Publications choisies">Selected Publications</h2>
                     <button class="minimize-btn" data-section="publications" type="button" aria-label="Collapse section" aria-expanded="true">−</button>
                 </div>
@@ -299,7 +322,8 @@
                         <span class="pub-year">2022</span>
                         <div class="award-body"><div class="university-logo award-logo"><img src="picture/pub-springer.png" alt="Springer Nature" loading="lazy"></div><div>
                             <h3><a href="https://link.springer.com/article/10.1007/s11265-022-01814-y" target="_blank" rel="noopener" data-zh="PipeBERT：ARM Big.LITTLE 多核心處理器上的高吞吐量 BERT 推論" data-fr="PipeBERT: High-throughput BERT Inference for ARM Big.LITTLE Multi-core Processors">PipeBERT: High-throughput BERT Inference for ARM Big.LITTLE Multi-core Processors</a></h3>
-                            <p class="publication-venue">Journal of Signal Processing Systems <span class="tag" data-zh="期刊" data-fr="revue">journal</span></p>
+                            <p class="publication-venue">Journal of Signal Processing Systems <span class="tag" data-zh="期刊" data-fr="revue">journal</span> <span class="tag tag-first" data-zh="第一作者" data-fr="premier auteur">first author</span></p>
+                            <p class="pub-result" data-zh="相較最佳同質基準，吞吐量提升 <strong>49%</strong>、能耗延遲乘積降低 <strong>61%</strong>。" data-fr="Débit supérieur de <strong>49&nbsp;%</strong> et produit énergie-délai inférieur de <strong>61&nbsp;%</strong> par rapport à la meilleure référence homogène.">Up to <strong>49%</strong> higher throughput and <strong>61%</strong> lower energy-delay product vs. the best homogeneous baseline.</p>
                             <p class="publication-authors" data-fr="<b>Hung-Yang Chang</b>, Seyyed Mozafari, Cheng Chen, James Clark, Brett Meyer et Warren Gross"><b>Hung-Yang Chang</b>, Seyyed Mozafari, Cheng Chen, James Clark, Brett Meyer, and Warren Gross</p>
                         </div></div>
                     </div>
@@ -308,16 +332,18 @@
                         <span class="pub-year">2023</span>
                         <div class="award-body"><div class="university-logo award-logo"><img src="picture/pub-acm.png" alt="ACM" loading="lazy"></div><div>
                             <h3><a href="https://dl.acm.org/doi/pdf/10.1145/3583781.3590302" target="_blank" rel="noopener" data-zh="透過神經架構搜尋與管線化實現 BERT 模型的高吞吐量邊緣推論" data-fr="High-Throughput Edge Inference for BERT Models via Neural Architecture Search and Pipeline">High-Throughput Edge Inference for BERT Models via Neural Architecture Search and Pipeline</a></h3>
-                            <p class="publication-venue">ACM GLSVLSI <span class="tag" data-zh="海報" data-fr="affiche">poster</span></p>
+                            <p class="publication-venue">ACM GLSVLSI <span class="tag" data-zh="海報" data-fr="affiche">poster</span> <span class="tag tag-first" data-zh="第一作者" data-fr="premier auteur">first author</span></p>
+                            <p class="pub-result" data-zh="推論吞吐量達 <strong>9 倍</strong>，準確率僅下降 <strong>1.3%</strong>。" data-fr="Débit d’inférence <strong>9&nbsp;fois</strong> supérieur pour une perte d’exactitude de seulement <strong>1,3&nbsp;%</strong>.">Up to <strong>9×</strong> inference throughput with only <strong>1.3%</strong> accuracy loss.</p>
                             <p class="publication-authors" data-fr="<b>Hung-Yang Chang</b>, Seyyed Mozafari, James Clark, Brett Meyer et Warren Gross"><b>Hung-Yang Chang</b>, Seyyed Mozafari, James Clark, Brett Meyer, and Warren Gross</p>
                         </div></div>
                     </div>
 
                     <div class="publication-item">
                         <span class="pub-year">2019</span>
-                        <div class="award-body"><div class="university-logo award-logo"><img src="picture/pub-ibm.png" alt="IBM" loading="lazy"></div><div>
+                        <div class="award-body"><div class="university-logo award-logo"><img src="picture/pub-ibm.png" alt="" loading="lazy"></div><div>
                             <h3><a href="https://ieeexplore.ieee.org/document/8792205" target="_blank" rel="noopener" data-zh="以類比記憶體進行 AI 硬體加速：兼顧低能耗與高速的微架構" data-fr="AI hardware acceleration with analog memory: micro-architectures for low energy at high speed">AI hardware acceleration with analog memory: micro-architectures for low energy at high speed</a></h3>
-                            <p class="publication-venue">IBM Journal of Research and Development <span class="tag" data-zh="期刊" data-fr="revue">journal</span></p>
+                            <p class="publication-venue">IBM Journal of Research and Development <span class="tag" data-zh="期刊" data-fr="revue">journal</span> <span class="tag tag-first" data-zh="第一作者" data-fr="premier auteur">first author</span></p>
+                            <p class="pub-result" data-zh="深度神經網路訓練能源效率達 <strong>12–14 TOPS/W</strong>。" data-fr="Efficacité énergétique de <strong>12 à 14&nbsp;TOPS/W</strong> pour l’entraînement de réseaux de neurones profonds.">Reached <strong>12–14 TOPS/W</strong> energy efficiency for deep neural network training.</p>
                             <p class="publication-authors"><b>Hung-Yang Chang</b>, Geoffrey W. Burr, Pritish Narayanan, Stefano Ambrogio, et al.</p>
                         </div></div>
                     </div>
@@ -327,6 +353,7 @@
                         <div class="award-body"><div class="university-logo award-logo"><img src="picture/pub-ieee.png" alt="IEEE" loading="lazy"></div><div>
                             <h3><a href="https://ieeexplore.ieee.org/document/8776488" target="_blank" rel="noopener" data-zh="於純邏輯 FinFET 平台建構理想線性神經形態突觸的新穎架構" data-fr="A Novel Architecture to Build Ideal-linearity Neuromorphic Synapses on a Pure Logic FinFET Platform">A Novel Architecture to Build Ideal-linearity Neuromorphic Synapses on a Pure Logic FinFET Platform</a></h3>
                             <p class="publication-venue">Symposium on VLSI Technology <span class="tag" data-zh="口頭報告" data-fr="présentation orale">oral</span></p>
+                            <p class="pub-result" data-zh="理想線性突觸，具備 <strong>20 倍</strong>權重調整窗口。" data-fr="Synapses à linéarité idéale avec une fenêtre d’ajustement des poids de <strong>20×</strong>.">Ideal-linearity synapses with a <strong>20×</strong> weight-tuning window.</p>
                             <p class="publication-authors">E. R. Hsieh, <b>H.-Y. Chang</b>, Steve S. Chung, S. Simon Wong, et al.</p>
                         </div></div>
                     </div>
@@ -336,7 +363,7 @@
 
             <section id="app-gallery">
                 <div class="section-header">
-                    <span class="sec-num">05</span>
+                    <span class="sec-num">06</span>
                     <h2 data-zh="個人專案" data-fr="Projets personnels">Personal Projects</h2>
                     <button class="minimize-btn" data-section="app-gallery" type="button" aria-label="Collapse section" aria-expanded="true">−</button>
                 </div>
@@ -345,25 +372,25 @@
 
                     <div class="app-gallery-grid">
                         <a class="app-item" href="https://canada-count-down.vercel.app/" target="_blank" rel="noopener">
-                            <div class="app-icon">🇨🇦</div>
+                            <div class="app-icon" aria-hidden="true">🇨🇦</div>
                             <h3 data-zh="加拿大倒數計時" data-fr="Canada Count Down">Canada Count Down</h3>
                             <p data-zh="追蹤從永久居民到加拿大公民的時間軸" data-fr="Suivi du parcours de la résidence permanente à la citoyenneté canadienne">Timeline tracker from Permanent Residency to Canadian Citizenship</p>
                             <span class="app-button" data-zh="開啟 ↗" data-fr="Ouvrir ↗">Open app ↗</span>
                         </a>
                         <a class="app-item" href="https://found-it-lac.vercel.app/" target="_blank" rel="noopener">
-                            <div class="app-icon">🔎</div>
+                            <div class="app-icon" aria-hidden="true">🔎</div>
                             <h3>FoundIt</h3>
                             <p data-zh="以 QR code 為基礎的失物招領追蹤，支援即時訊息" data-fr="Suivi d’objets perdus et trouvés par code QR, avec messagerie en temps réel">QR-based lost-and-found tracker with real-time messaging</p>
                             <span class="app-button" data-zh="開啟 ↗" data-fr="Ouvrir ↗">Open app ↗</span>
                         </a>
                         <a class="app-item" href="https://subscribe-manager-kohl.vercel.app/#/onboarding" target="_blank" rel="noopener">
-                            <div class="app-icon">💳</div>
+                            <div class="app-icon" aria-hidden="true">💳</div>
                             <h3 data-zh="訂閱管理器" data-fr="Subscribe Manager">Subscribe Manager</h3>
                             <p data-zh="定期支出追蹤與訂閱分析" data-fr="Suivi des dépenses récurrentes avec analyse des abonnements">Recurring expense tracker with subscription insights</p>
                             <span class="app-button" data-zh="開啟 ↗" data-fr="Ouvrir ↗">Open app ↗</span>
                         </a>
                         <a class="app-item" href="https://puppy-step.vercel.app/" target="_blank" rel="noopener">
-                            <div class="app-icon">🐕</div>
+                            <div class="app-icon" aria-hidden="true">🐕</div>
                             <h3 data-zh="小狗成長記" data-fr="Puppy Step">Puppy Step</h3>
                             <p data-zh="記錄寵物成長與里程碑的陪伴 App" data-fr="Application compagnon pour suivre la croissance et les étapes clés de son animal">Companion app tracking pet growth and milestones</p>
                             <span class="app-button" data-zh="開啟 ↗" data-fr="Ouvrir ↗">Open app ↗</span>
@@ -394,7 +421,7 @@
 
             <section id="awards">
                 <div class="section-header">
-                    <span class="sec-num">06</span>
+                    <span class="sec-num">07</span>
                     <h2 data-zh="獎項與榮譽" data-fr="Prix et distinctions">Awards &amp; Honors</h2>
                     <button class="minimize-btn" data-section="awards" type="button" aria-label="Collapse section" aria-expanded="true">−</button>
                 </div>
@@ -402,15 +429,15 @@
                     <ul class="award-list">
                         <li>
                             <span class="award-year">2026</span>
-                            <div class="award-body"><div class="university-logo award-logo"><img src="picture/cerence.svg" alt="Cerence AI" loading="lazy" width="72" height="71"></div><div class="award-text"><strong>Cerence Alliance Team Award</strong><span data-zh="Cerence AI — 3,000 加元，表彰代理式工程（agentic engineering）" data-fr="Cerence AI — 3&nbsp;000&nbsp;$&nbsp;CA, pour l’ingénierie agentique">Cerence AI — CAD 3,000, for agentic engineering</span></div></div>
+                            <div class="award-body"><div class="university-logo award-logo"><img src="picture/cerence.svg" alt="" loading="lazy" width="72" height="71"></div><div class="award-text"><strong>Cerence Alliance Team Award</strong><span data-zh="Cerence AI — 3,000 加元，表彰代理式工程（agentic engineering）" data-fr="Cerence AI — 3&nbsp;000&nbsp;$&nbsp;CA, pour l’ingénierie agentique">Cerence AI — CAD 3,000, for agentic engineering</span></div></div>
                         </li>
                         <li>
                             <span class="award-year">2022</span>
-                            <div class="award-body"><div class="university-logo award-logo"><img src="picture/mcgill-256.png" alt="McGill University" loading="lazy" width="202" height="256"></div><div class="award-text"><strong data-zh="研究生卓越獎學金" data-fr="Bourse d’excellence aux cycles supérieurs">Graduate Excellence Fellowship</strong><span data-zh="麥基爾大學 — 4,600 加元，10 位獲獎者之一" data-fr="Université McGill — 4&nbsp;600&nbsp;$&nbsp;CA, l’un des 10&nbsp;récipiendaires">McGill University — CAD 4,600, one of 10 recipients</span></div></div>
+                            <div class="award-body"><div class="university-logo award-logo"><img src="picture/mcgill-256.png" alt="" loading="lazy" width="202" height="256"></div><div class="award-text"><strong data-zh="研究生卓越獎學金" data-fr="Bourse d’excellence aux cycles supérieurs">Graduate Excellence Fellowship</strong><span data-zh="麥基爾大學 — 4,600 加元，10 位獲獎者之一" data-fr="Université McGill — 4&nbsp;600&nbsp;$&nbsp;CA, l’un des 10&nbsp;récipiendaires">McGill University — CAD 4,600, one of 10 recipients</span></div></div>
                         </li>
                         <li>
                             <span class="award-year">2018</span>
-                            <div class="award-body"><div class="university-logo award-logo"><img src="picture/nthu-256.png" alt="National Tsing Hua University" loading="lazy" width="256" height="256"></div><div class="award-text"><strong data-zh="實作專題競賽優等獎" data-fr="Prix du projet exceptionnel">Outstanding Project Award</strong><span data-zh="清華大學電機資訊學院 — 250 多位參賽者中前 10 名" data-fr="NTHU EECS — parmi les 10&nbsp;premiers sur plus de 250&nbsp;participants">NTHU EECS — top 10 of 250+ competitors</span></div></div>
+                            <div class="award-body"><div class="university-logo award-logo"><img src="picture/nthu-256.png" alt="" loading="lazy" width="256" height="256"></div><div class="award-text"><strong data-zh="實作專題競賽優等獎" data-fr="Prix du projet exceptionnel">Outstanding Project Award</strong><span data-zh="清華大學電機資訊學院 — 250 多位參賽者中前 10 名" data-fr="NTHU EECS — parmi les 10&nbsp;premiers sur plus de 250&nbsp;participants">NTHU EECS — top 10 of 250+ competitors</span></div></div>
                         </li>
                         <li>
                             <span class="award-year">2015</span>
@@ -422,7 +449,7 @@
 
             <section id="hobbies">
                 <div class="section-header">
-                    <span class="sec-num">07</span>
+                    <span class="sec-num">08</span>
                     <h2 data-zh="興趣與生活" data-fr="Vie personnelle">Personal</h2>
                     <button class="minimize-btn" data-section="hobbies" type="button" aria-label="Collapse section" aria-expanded="true">−</button>
                 </div>
@@ -431,42 +458,42 @@
                     <h3 class="sub-heading first" data-zh="運動與健身" data-fr="Sports et mise en forme">Sports &amp; Fitness</h3>
                     <div class="hobby-cards">
                         <div class="hobby-card">
-                            <div class="hobby-icon">🏃</div>
+                            <div class="hobby-icon" aria-hidden="true">🏃</div>
                             <div class="hobby-content">
                                 <h4 data-zh="跑步" data-fr="Course à pied">Running</h4>
                                 <p data-zh="固定跑步，半馬個人最佳 <strong>1 小時 42 分</strong>" data-fr="Coureur régulier, record personnel au demi-marathon de <strong>1&nbsp;h&nbsp;42</strong>">Regular runner, half-marathon personal best of <strong>1h42m</strong></p>
                             </div>
                         </div>
                         <div class="hobby-card">
-                            <div class="hobby-icon">🏊</div>
+                            <div class="hobby-icon" aria-hidden="true">🏊</div>
                             <div class="hobby-content">
                                 <h4 data-zh="游泳" data-fr="Natation">Swimming</h4>
                                 <p data-zh="固定游泳，1000&nbsp;公尺 <strong>23 分鐘</strong>" data-fr="Nageur régulier, <strong>23&nbsp;min</strong> au 1&nbsp;000&nbsp;m">Regular swimmer, <strong>23 min</strong> for 1000&nbsp;m</p>
                             </div>
                         </div>
                         <div class="hobby-card">
-                            <div class="hobby-icon">🏀</div>
+                            <div class="hobby-icon" aria-hidden="true">🏀</div>
                             <div class="hobby-content">
                                 <h4 data-zh="籃球" data-fr="Basketball">Basketball</h4>
                                 <p data-zh="喜歡打球，也愛看球" data-fr="Joueur récréatif et amateur de ce sport">Recreational player and a fan of the sport</p>
                             </div>
                         </div>
                         <div class="hobby-card">
-                            <div class="hobby-icon">💪</div>
+                            <div class="hobby-icon" aria-hidden="true">💪</div>
                             <div class="hobby-content">
                                 <h4 data-zh="重量訓練" data-fr="Musculation et mise en forme">Gym &amp; Fitness</h4>
                                 <p data-zh="規律健身，專注肌力訓練與整體體能" data-fr="Routine régulière axée sur la musculation et la forme physique générale">Consistent routine focused on strength training and overall fitness</p>
                             </div>
                         </div>
                         <div class="hobby-card">
-                            <div class="hobby-icon">⛷️</div>
+                            <div class="hobby-icon" aria-hidden="true">⛷️</div>
                             <div class="hobby-content">
                                 <h4 data-zh="滑雪" data-fr="Ski">Skiing</h4>
                                 <p data-zh="目前 <strong>藍線</strong> 程度，目標挑戰 <strong>黑鑽</strong> 雪道" data-fr="Actuellement au niveau <strong>carré bleu</strong>, avec pour objectif les pistes <strong>losange noir</strong>">Currently at <strong>Blue Square</strong> level, working toward <strong>Black Diamond</strong> runs</p>
                             </div>
                         </div>
                         <div class="hobby-card">
-                            <div class="hobby-icon">📈</div>
+                            <div class="hobby-icon" aria-hidden="true">📈</div>
                             <div class="hobby-content">
                                 <h4>Strava</h4>
                                 <p data-zh="我的跑步與運動紀錄 — <a href='https://www.strava.com/athletes/hung-yangchang' target='_blank' rel='noopener'>在 Strava 上追蹤 ↗</a>" data-fr="Mon journal de course et d’entraînement — <a href='https://www.strava.com/athletes/hung-yangchang' target='_blank' rel='noopener'>me suivre sur Strava ↗</a>">My running and fitness log — <a href="https://www.strava.com/athletes/hung-yangchang" target="_blank" rel="noopener">follow on Strava ↗</a></p>
@@ -501,8 +528,8 @@
 
                 </div></div>
             </section>
-        </main>
 
+        </main>
         <footer>
             <p data-zh="&copy; 2026 張宏暘 · 純 HTML、CSS 與少量 JavaScript 打造" data-fr="&copy; 2026 Hung-Yang Chang · Fait en HTML et CSS purs, avec un peu de JavaScript">&copy; 2026 Hung-Yang Chang · Built with plain HTML, CSS and a little JavaScript</p>
             <p class="footer-links">
@@ -518,17 +545,20 @@
         // ---------- Theme (light / dark) ----------
         let currentTheme = 'dark';
 
-        function setTheme(theme) {
+        function setTheme(theme, persist) {
             currentTheme = theme;
             document.body.setAttribute('data-theme', theme);
             const themeBtn = document.getElementById('theme-toggle');
             themeBtn.textContent = theme === 'dark' ? '☾' : '☀';
-            try { localStorage.setItem('preferredTheme', theme); } catch (e) {}
+            themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+            if (persist) {
+                try { localStorage.setItem('preferredTheme', theme); } catch (e) {}
+            }
             if (typeof resetMatrix === 'function') resetMatrix();
         }
 
         function toggleTheme() {
-            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
         }
 
         // ---------- Language (EN / ZH / FR) ----------
@@ -550,7 +580,9 @@
             if (!languages[lang]) lang = 'en';
             currentLanguage = lang;
             Object.keys(languages).forEach(code => {
-                document.getElementById('lang-' + code).classList.toggle('active', code === lang);
+                const btn = document.getElementById('lang-' + code);
+                btn.classList.toggle('active', code === lang);
+                btn.setAttribute('aria-pressed', String(code === lang));
             });
 
             i18nElements.forEach(el => {
@@ -563,6 +595,11 @@
 
             document.documentElement.lang = languages[lang].htmlLang;
             document.title = languages[lang].title;
+            // Keep the collapse buttons' names in the current language
+            document.querySelectorAll('section .minimize-btn').forEach(button => {
+                const section = button.closest('section');
+                setSectionMinimized(section, section.classList.contains('minimized'), false);
+            });
 
             try { localStorage.setItem('preferredLanguage', lang); } catch (e) {}
         }
@@ -601,7 +638,9 @@
             section.classList.toggle('minimized', minimized);
             button.textContent = minimized ? '+' : '−';
             button.setAttribute('aria-expanded', String(!minimized));
-            button.setAttribute('aria-label', minimized ? 'Expand section' : 'Collapse section');
+            const name = section.querySelector('h2').textContent.trim();
+            const verbs = { en: ['Collapse', 'Expand'], zh: ['收合', '展開'], fr: ['Réduire', 'Développer'] }[currentLanguage] || ['Collapse', 'Expand'];
+            button.setAttribute('aria-label', (minimized ? verbs[1] : verbs[0]) + ': ' + name);
             if (!persist) return;
             const stored = readMinimized().filter(id => id !== section.id);
             if (minimized) stored.push(section.id);
@@ -630,6 +669,7 @@
         });
 
         // ---------- Highlight the current section in the nav ----------
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const navLinks = new Map();
         document.querySelectorAll('#site-nav a').forEach(a => navLinks.set(a.getAttribute('href').slice(1), a));
         if ('IntersectionObserver' in window) {
@@ -638,7 +678,14 @@
                     if (!entry.isIntersecting) return;
                     navLinks.forEach(a => a.classList.remove('active'));
                     const link = navLinks.get(entry.target.id);
-                    if (link) link.classList.add('active');
+                    if (link) {
+                        link.classList.add('active');
+                        // On phones the nav scrolls sideways; keep the active link visible
+                        const nav = link.parentElement;
+                        if (nav.scrollWidth > nav.clientWidth) {
+                            nav.scrollTo({ left: link.offsetLeft - nav.clientWidth / 2 + link.offsetWidth / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+                        }
+                    }
                 });
             }, { rootMargin: '-25% 0px -65% 0px' });
             navLinks.forEach((_, id) => {
@@ -694,15 +741,16 @@
         });
 
         // ---------- Init ----------
-        let savedTheme = 'dark';
+        // No saved choice: follow the visitor's system setting (without saving it)
+        let savedTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         let savedLanguage = 'en';
         try {
-            savedTheme = localStorage.getItem('preferredTheme') || 'dark';
+            savedTheme = localStorage.getItem('preferredTheme') || savedTheme;
             savedLanguage = localStorage.getItem('preferredLanguage') || 'en';
         } catch (e) {}
 
-        setTheme(savedTheme);
-        if (savedLanguage !== 'en') switchLanguage(savedLanguage);
+        setTheme(savedTheme, false);
+        switchLanguage(savedLanguage);
         resetMatrix();
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             requestAnimationFrame(drawMatrix);
